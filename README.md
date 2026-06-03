@@ -50,6 +50,8 @@ scripts/plot_results.py  Generation du graphique ou resume texte
 
 Le projet utilise des API POSIX et doit etre compile sous Linux ou WSL.
 
+Les prerequis detailles sont dans [`REQUIREMENTS.md`](REQUIREMENTS.md).
+
 Sous Windows, vous pouvez lancer directement l'application avec :
 
 ```bat
@@ -62,7 +64,7 @@ Prerequis Ubuntu/WSL :
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y build-essential python3
+sudo apt-get install -y gcc make libc6-dev python3 python3-tk
 ```
 
 ```bash
