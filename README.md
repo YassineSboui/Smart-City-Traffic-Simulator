@@ -1,66 +1,66 @@
 # SmartCross - Smart City Traffic Simulator
 
-SmartCross est un simulateur C/Linux d'un carrefour intelligent concu pour demontrer les notions de systemes d'exploitation : processus, threads, IPC, memoire partagee, files de messages, pipes, semaphores, ordonnancement et benchmarking.
+SmartCross is a C/Linux simulator of a smart intersection, built to demonstrate operating-system concepts: processes, threads, IPC, shared memory, message queues, pipes, semaphores, scheduling and benchmarking.
 
-## Idee
+## Idea
 
-Le carrefour contient jusqu'a 4 routes : Nord, Sud, Est et Ouest. Un processus controleur joue le role du scheduler central. Chaque route est geree par un processus separe et chaque processus route lance plusieurs threads pour generer et faire traverser les voitures.
+The intersection has up to 4 roads: North, South, East and West. A controller process plays the part of the central scheduler. Each road is run by its own process, and each road process starts several threads that generate cars and drive them across.
 
-Le programme montre l'analogie suivante :
+The program draws the following analogy:
 
-| Systeme d'exploitation | SmartCross |
+| Operating system | SmartCross |
 | --- | --- |
-| CPU | Zone centrale du carrefour |
-| Scheduler | Controleur des feux |
-| Processus | Routes |
-| Threads | Voitures traitees en parallele |
-| File ready | Voitures en attente |
-| Semaphore | Zone critique du carrefour |
-| Deadlock | Blocage potentiel entre vehicules |
-| Priorite | Ambulance |
+| CPU | Centre of the intersection |
+| Scheduler | Traffic-light controller |
+| Processes | Roads |
+| Threads | Cars handled in parallel |
+| Ready queue | Waiting cars |
+| Semaphore | Critical zone of the intersection |
+| Deadlock | Possible gridlock between vehicles |
+| Priority | Ambulance |
 
-## Fonctionnalites
+## Features
 
-| Critere | Implementation |
+| Criterion | Implementation |
 | --- | --- |
-| Multiprocessus configurable | `-p` cree 2 a 5 processus, controleur inclus |
-| Multithreading configurable | `-t` definit les threads par route |
-| Pipes | Le controleur envoie les feux verts aux routes |
-| Memoire partagee | Etat global du carrefour et statistiques |
-| Message queue System V | Evenements voiture arrivee, voiture passee, ambulance |
-| Semaphores POSIX | Protection des zones critiques du carrefour |
-| Probleme classique | Philosophes dineurs adapte aux zones du carrefour |
-| Ordonnancement | FCFS, Round Robin, Priorite, SJF adapte, Dynamique |
-| Benchmarking | CSV, throughput, attente moyenne, speedup |
-| `exec()` | Lance `scripts/plot_results.py` apres le benchmark |
+| Configurable multiprocessing | `-p` creates 2 to 5 processes, controller included |
+| Configurable multithreading | `-t` sets the threads per road |
+| Pipes | The controller sends green lights to the roads |
+| Shared memory | Global intersection state and statistics |
+| System V message queue | Car-arrived, car-passed and ambulance events |
+| POSIX semaphores | Protect the critical zones of the intersection |
+| Classic problem | Dining philosophers, adapted to the intersection's zones |
+| Scheduling | FCFS, Round Robin, Priority, adapted SJF, Dynamic |
+| Benchmarking | CSV, throughput, average wait, speedup |
+| `exec()` | Runs `scripts/plot_results.py` after the benchmark |
 
-## Structure du code
+## Code layout
 
 ```text
-src/smartcross.h   Types partages et prototypes publics
-src/main.c         Parsing CLI et point d'entree
-src/common.c       Fonctions utilitaires communes
-src/route.c        Processus route, threads, files de voitures, semaphores
-src/simulation.c   Controleur central, scheduler, IPC, dashboard
-src/benchmark.c    Benchmark, CSV et lancement du script avec exec()
-scripts/plot_results.py  Generation du graphique ou resume texte
+src/smartcross.h   Shared types and public prototypes
+src/main.c         CLI parsing and entry point
+src/common.c       Shared utility functions
+src/route.c        Road processes, threads, car queues, semaphores
+src/simulation.c   Central controller, scheduler, IPC, dashboard
+src/benchmark.c    Benchmark, CSV and running the script with exec()
+scripts/plot_results.py  Builds the chart or a text summary
 ```
 
-## Compilation
+## Building
 
-Le projet utilise des API POSIX et doit etre compile sous Linux ou WSL.
+The project uses POSIX APIs and must be built on Linux or WSL.
 
-Les prerequis detailles sont dans [`REQUIREMENTS.md`](REQUIREMENTS.md).
+Detailed prerequisites are in [`REQUIREMENTS.md`](REQUIREMENTS.md).
 
-Sous Windows, vous pouvez lancer directement l'application avec :
+On Windows, you can start the application directly with:
 
 ```bat
 launch_smartcross.bat
 ```
 
-Ce script ouvre WSL dans le dossier du projet, compile avec `make`, puis lance `./smartcross`.
+This script opens WSL in the project folder, builds with `make`, then runs `./smartcross`.
 
-Prerequis Ubuntu/WSL :
+Ubuntu/WSL prerequisites:
 
 ```bash
 sudo apt-get update
@@ -71,71 +71,71 @@ sudo apt-get install -y gcc make libc6-dev python3 python3-tk
 make
 ```
 
-Nettoyage :
+Clean up:
 
 ```bash
 make clean
 ```
 
-## Interface graphique type jeu
+## Game-style graphical interface
 
-Par defaut, `./smartcross` ouvre une fenetre graphique type jeu. La simulation ne demarre pas immediatement : vous choisissez d'abord vos parametres, puis vous cliquez sur `START SIMULATION`.
+By default, `./smartcross` opens a game-style graphical window. The simulation does not start right away: you first choose your settings, then click `START SIMULATION`.
 
-La fenetre affiche :
+The window shows:
 
-1. un ecran de configuration avec mode, strategie, voitures, processus, threads, quantum et vitesse ;
-2. un bouton `START SIMULATION` ;
-3. un carrefour stylise avec routes, voies, passages pietons et feux ;
-4. des voitures animees de facon fluide ;
-5. une ambulance en violet en mode priorite ;
-6. une salle de controle avec progression, debit, attente moyenne, collisions evitees et evenements temps reel ;
-7. une explication en direct de la decision du controleur ;
-8. un panneau pedagogique reliant la simulation aux notions OS : processus, threads, IPC, memoire partagee et semaphores ;
-9. un bouton `BACK TO SETUP` a la fin pour revenir a l'ecran de configuration.
+1. a setup screen with mode, strategy, cars, processes, threads, quantum and speed;
+2. a `START SIMULATION` button;
+3. a stylised intersection with roads, lanes, pedestrian crossings and traffic lights;
+4. smoothly animated cars;
+5. an ambulance in purple in priority mode;
+6. a control room with progress, throughput, average wait, collisions avoided and live events;
+7. a live explanation of the controller's decision;
+8. a teaching panel that links the simulation to OS concepts: processes, threads, IPC, shared memory and semaphores;
+9. a `BACK TO SETUP` button at the end to return to the setup screen.
 
-La fenetre reste ouverte jusqu'a ce que vous la fermiez. Le mode `-quiet` desactive la fenetre graphique, ce qui est utile pour les benchmarks ou les tests rapides. Le mode `-no-gui` lance seulement le moteur C et sert au lanceur graphique.
+The window stays open until you close it. The `-quiet` mode turns the graphical window off, which is useful for benchmarks or quick tests. The `-no-gui` mode runs only the C engine and is used by the graphical launcher.
 
-## Exemples
+## Examples
 
-Simulation normale avec Round Robin :
+Normal simulation with Round Robin:
 
 ```bash
 ./smartcross
 ```
 
-Dans l'interface, choisissez `Normal`, `Round Robin`, puis cliquez sur `START SIMULATION`.
+In the interface, choose `Normal`, `Round Robin`, then click `START SIMULATION`.
 
-Simulation avec ambulance prioritaire :
+Simulation with a priority ambulance:
 
 ```bash
 ./smartcross -mode priority -cars 120 -p 5 -t 3
 ```
 
-Cette commande ouvre aussi l'interface graphique. Pour lancer directement le moteur C sans interface :
+This command also opens the graphical interface. To run the C engine directly, without the interface:
 
 ```bash
 ./smartcross -mode priority -cars 120 -p 5 -t 3 -speed 1 -no-gui
 ```
 
-Demo graphique lente et lisible pour presentation :
+Slow, easy-to-follow graphical demo for a presentation:
 
 ```bash
 ./smartcross -mode priority -cars 120 -p 5 -t 3 -speed 1
 ```
 
-Demo plus rapide :
+Faster demo:
 
 ```bash
 ./smartcross -mode normal -strategy dynamic -cars 180 -p 5 -t 4 -speed 3
 ```
 
-Comparaison des strategies :
+Comparing the strategies:
 
 ```bash
 ./smartcross -mode benchmark -cars 200 -p 5 -t 4
 ```
 
-Mode benchmark sans graphique :
+Benchmark mode without the chart:
 
 ```bash
 ./smartcross -mode benchmark -cars 200 -p 5 -t 4 -no-plot
@@ -146,37 +146,37 @@ Mode benchmark sans graphique :
 ```text
 -mode normal|priority|benchmark
 -strategy fcfs|rr|priority|sjf|dynamic
--cars N          nombre total de voitures
--p N             nombre total de processus, 2..5, controleur inclus
--t N             threads par processus route, 1..16
--quantum N       nombre de voitures autorisees par feu vert
--speed N         vitesse demo: 1 tres lent, 5 moyen, 10 rapide
--seed N          graine pseudo-aleatoire
--quiet           sortie compacte
--no-gui          n'ouvre pas la fenetre graphique
--no-plot         ne lance pas le script Python en benchmark
+-cars N          total number of cars
+-p N             total number of processes, 2..5, controller included
+-t N             threads per road process, 1..16
+-quantum N       number of cars allowed through per green light
+-speed N         demo speed: 1 very slow, 5 medium, 10 fast
+-seed N          pseudo-random seed
+-quiet           compact output
+-no-gui          does not open the graphical window
+-no-plot         does not run the Python script in benchmark mode
 ```
 
-## Sorties du benchmark
+## Benchmark output
 
-`./smartcross -mode benchmark` genere :
+`./smartcross -mode benchmark` produces:
 
 ```text
 results.csv
-benchmark.png ou benchmark.txt
+benchmark.png or benchmark.txt
 ```
 
-`benchmark.png` est cree si `matplotlib` est disponible. Sinon, le script genere un resume texte `benchmark.txt`.
+`benchmark.png` is created if `matplotlib` is available. Otherwise, the script writes a text summary, `benchmark.txt`.
 
-## Points techniques a presenter
+## Key technical points
 
-1. Le controleur agit comme un scheduler : il choisit la prochaine route selon FCFS, Round Robin, priorite, SJF ou une strategie dynamique.
-2. Les routes sont des processus fils crees avec `fork()`.
-3. Les voitures sont traitees par des threads POSIX avec `pthread_create()`.
-4. Les feux verts sont envoyes par pipe du controleur vers les routes.
-5. Les evenements de simulation transitent par une message queue System V.
-6. Les statistiques globales sont dans une memoire partagee `mmap()`.
-7. Les zones du carrefour sont protegees par des semaphores POSIX pour eviter les collisions.
-8. Les ressources du carrefour sont toujours verrouillees dans un ordre croissant, ce qui illustre la prevention d'interblocage.
-9. Le mode benchmark calcule le temps total, l'attente moyenne, le debit, l'utilisation CPU approximative et le speedup.
-10. Le programme utilise `exec()` pour lancer un outil externe de generation de graphes.
+1. The controller acts as a scheduler: it picks the next road by FCFS, Round Robin, priority, SJF or a dynamic strategy.
+2. The roads are child processes created with `fork()`.
+3. The cars are handled by POSIX threads created with `pthread_create()`.
+4. Green lights are sent through a pipe from the controller to the roads.
+5. Simulation events travel through a System V message queue.
+6. Global statistics live in shared memory created with `mmap()`.
+7. The intersection's zones are protected by POSIX semaphores to prevent collisions.
+8. The intersection's resources are always locked in ascending order, which illustrates deadlock prevention.
+9. Benchmark mode measures total time, average wait, throughput, approximate CPU usage and speedup.
+10. The program uses `exec()` to run an external chart-generation tool.
